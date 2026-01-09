@@ -2,14 +2,22 @@
 
 This repository contains the official implementation of the paper **"Pseudo-word Enhanced with MLLMs Reasoning for ZS-CIR"**.
 
-![Framework Overview](docs/framework.png)
-*(Note: Please upload the framework diagram from your paper to a `docs/` folder or update this link to an online image)*
+![Framework Overview](framework.pdf)
 
 ## 📝 Abstract
 
 Composed Image Retrieval (CIR) lets users search for target images via a multimodal query including a reference image and a modification text. **Zero-Shot CIR (ZS-CIR)** aims to address the costly dependency on annotated triplets. Current ZS-CIR methods generally fall into two categories: textual inversion (often retains excessive visual noise) and training-free methods (often lose fine-grained visual details).
 
 To overcome these issues, we propose **PER-CIR** (Pseudo-word Enhanced with MLLMs Reasoning). Our method leverages textual inversion to supplement visual details and enhances reasoning using MLLM-generated descriptions. To align the inference and training pipelines, we leverage MLLMs to process image-text pairs, automatically generating modification texts and corresponding target descriptions that serve as supervision signals.
+
+## 🚦 Project Status
+
+🔜 Full release after the official publication
+
+| Component | Status | Timeline |
+| :--- | :--- | :--- |
+| Paper | ✅ Submitted | - |
+| Code | ✅ Initial Release | Jan 2026 |
 
 ## 📂 Repository Structure
 
@@ -18,18 +26,18 @@ The code is organized as follows:
 ```
 PER-CIR/
 ├── data/                  # Data directories
-│   ├── cc/                # Conceptual Captions data for training
+│   ├── Self-Supervised_Triplets/ # Generated training data
 │   ├── CIRCO/             # CIRCO benchmark
-│   ├── CIRR/              # CIRR benchmark
-│   └── FashionIQ/         # FashionIQ benchmark
+│   ├── CIRR/              # CIRR benchmark (Optional)
+│   └── FashionIQ/         # FashionIQ benchmark (Optional)
 ├── model/                 # Pre-trained models and checkpoints
 ├── result/                # Training and Inference logs/results
 ├── src/                   # Source code
-│   ├── dataset.py         # Dataloaders for CC, CIRR, CIRCO, FashionIQ
-│   ├── train.py           # Main training script (Pseudo-word mapping network)
+│   ├── dataset.py         # Dataloaders
+│   ├── train.py           # Main training script
 │   ├── test.py            # Main evaluation script
 │   ├── i2t_model.py       # Main Model architecture definition
-│   ├── MHTransformer.py   # Multi-Head Transformer for pseudo-word extraction
+│   ├── MHTransformer.py   # Multi-Head Transformer
 │   ├── utils.py           # Utility functions
 │   └── ...
 └── README.md
@@ -55,13 +63,11 @@ pip install clip transformers pandas tqdm
 
 Please download the datasets and organize them in the `data/` folder as follows:
 
-### 1. Conceptual Captions (Training)
-Download the Conceptual Captions dataset (or your subset) and place it in `data/cc/`. This is used for the self-supervised pre-training pipeline described in the paper.
+### 1. Self-Supervised Multi-Perspective Triplet (Training)
+Download the generated Self-Supervised Multi-Perspective Triplets and place them in `data/Self-Supervised_Triplets/`. This data corresponds to the self-supervised pre-training pipeline described in the paper.
 
 ### 2. Downstream Benchmarks (Evaluation)
-- **CIRR**: Place in `data/CIRR/`
 - **CIRCO**: Place in `data/CIRCO/`
-- **FashionIQ**: Place in `data/FashionIQ/`
 
 ## 🚀 Training
 
@@ -76,7 +82,7 @@ Run the training script.
 
 ```bash
 python src/train.py \
-    --data-path data/cc/ \
+    --data-path data/Self-Supervised_Triplets/ \
     --batch-size 128 \
     --epochs 60 \
     --lr 4e-5 \
@@ -89,7 +95,7 @@ The model checkpoints will be saved in the specified output directory.
 
 ## 🧪 Inference and Evaluation
 
-We evaluate PER-CIR on three benchmarks: CIRCO, CIRR, and FashionIQ.
+We evaluate PER-CIR on the CIRCO benchmark.
 
 ### Zero-Shot Evaluation (CIRCO Test Set)
 
@@ -101,40 +107,6 @@ python src/test.py \
     --eval-mode test
 ```
 
-### Zero-Shot Evaluation (CIRR Test Set)
+## 📄 License
 
-```bash
-python src/test.py \
-    --dataset cirr \
-    --data-path data/CIRR/ \
-    --model-path model/FTI4CIR_model.pth \
-    --eval-mode test
-```
-
-### Zero-Shot Evaluation (FashionIQ Validation Set)
-
-```bash
-python src/test.py \
-    --dataset fashioniq \
-    --data-path data/FashionIQ/ \
-    --model-path model/FTI4CIR_model.pth \
-    --eval-mode val
-```
-
-## 📜 Results
-
-PER-CIR achieves state-of-the-art performance on ZS-CIR benchmarks.
-
-| Method | CIRCO (mAP@5) | CIRR (Recall@1) | FashionIQ (Avg R@50) |
-| :--- | :---: | :---: | :---: |
-| **PER-CIR (Ours)** | **21.03** | **27.47** | **53.46** |
-
-*(For detailed results regarding subsets and comparisons with baselines like Pic2Word, SEARLE, CIReVL, please refer to the experimental section of our paper.)*
-
-## 🔗 Citation
-
-If you find our work useful in your research, please consider citing:
-
-```bibtex
-@inproceedings{per_cir_2025,
-  title={Pseudo-word Enhanced with MLLMs Reasoning
+This project is licensed under the MIT License.
