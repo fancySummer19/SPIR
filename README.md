@@ -2,7 +2,7 @@
 
 This repository contains the official implementation of the paper **"Pseudo-word Enhanced with MLLMs Reasoning for ZS-CIR"**.
 
-![Framework Overview](framework.pdf)
+![Framework Overview](framework.png)
 
 ## 📝 Abstract
 
