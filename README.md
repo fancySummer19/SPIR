@@ -84,7 +84,7 @@ Run the training script.
 python src/train.py \
     --data-path data/Self-Supervised_Triplets/ \
     --batch-size 128 \
-    --epochs 60 \
+    --epochs 10 \
     --lr 4e-5 \
     --num-queries 24 \
     --lambda-ortho 0.8 \
