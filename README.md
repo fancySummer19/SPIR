@@ -110,3 +110,7 @@ python src/test.py \
 ## 📄 License
 
 This project is licensed under the MIT License.
+
+## Credits
+- Thanks to [FTI4CIR](https://github.com/ZiChao111/FTI4CIR) authors, our baseline code adapted from there.
+
