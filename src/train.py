@@ -199,11 +199,11 @@ def train(img2text, clip_model, optimizer, dataloader, current_epoch, cc3m_epoch
                 # 单一损失模式：仅使用自定义损失
                 images = batch.get('reference_image').cuda(non_blocking=True)
                 fine_grained_tokens = batch.get('fine_grained_token')
-                osrcir_texts = batch.get('osrcir_text')
+                target_texts = batch.get('target_text')
                 target_descriptions = batch.get('target_description')
                 
                 total_loss, contrastive_loss_value, ortho_loss_value = img2text.get_custom_loss(
-                    images, fine_grained_tokens, osrcir_texts, target_descriptions,
+                    images, fine_grained_tokens, target_texts, target_descriptions,
                     clip_model, k=args.attr_selection_k
                 )
                 original_loss = 0.0
