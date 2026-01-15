@@ -47,17 +47,6 @@ PER-CIR/
 
 We recommend using Anaconda to manage the environment.
 
-```bash
-conda create -n per-cir python=3.9
-conda activate per-cir
-
-# Install PyTorch (Please adjust cuda version as needed)
-conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
-
-# Install other dependencies
-pip install clip transformers pandas tqdm
-# (See requirements.txt for full list if available)
-```
 
 ## 💾 Data Preparation
 
@@ -78,20 +67,7 @@ To train the Pseudo-word Mapping Network using the generated self-supervised tri
 We use MLLMs (e.g., Qwen2-VL) to generate triplets `(Image, Modification Text, Target Description)` from image-caption pairs to serve as ground truth for training.
 
 ### Step 2: Train the Mapping Network
-Run the training script.
-
-```bash
-python src/train.py \
-    --data-path data/Self-Supervised_Triplets/ \
-    --batch-size 128 \
-    --epochs 10 \
-    --lr 4e-5 \
-    --num-queries 24 \
-    --lambda-ortho 0.8 \
-    --output-dir result/train/
-```
-
-The model checkpoints will be saved in the specified output directory.
+The full training demo is coming soon.
 
 ## 🧪 Inference and Evaluation
 
@@ -99,17 +75,8 @@ We evaluate PER-CIR on the CIRCO benchmark.
 
 ### Zero-Shot Evaluation (CIRCO Test Set)
 
-```bash
-python src/test.py \
-    --dataset circo \
-    --data-path data/CIRCO/ \
-    --model-path model/FTI4CIR_model.pth \
-    --eval-mode test
-```
+Evaluation demo is coming soon.
 
-## 📄 License
-
-This project is licensed under the MIT License.
 
 ## Credits
 - Thanks to [FTI4CIR](https://github.com/ZiChao111/FTI4CIR) authors, our baseline code adapted from there.
