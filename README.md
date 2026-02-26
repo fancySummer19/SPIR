@@ -1,6 +1,6 @@
 # SPIR: Selective Pseudo Word Inversion with MLLM Reasoning for Zero-Shot Composed Image
 
-This repository contains the official implementation of the paper **"Pseudo-word Enhanced with MLLMs Reasoning for ZS-CIR"**.
+This repository contains the official implementation of the paper **"Selective Pseudo Word Inversion with MLLM Reasoning for Zero-Shot Composed Image"**.
 
 ![Framework Overview](framework.png)
 
