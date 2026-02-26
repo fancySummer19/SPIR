@@ -1,4 +1,4 @@
-# PER-CIR: Pseudo-word Enhanced with MLLMs Reasoning for Zero-Shot Composed Image Retrieval
+# SPIR: Selective Pseudo Word Inversion with MLLM Reasoning for Zero-Shot Composed Image
 
 This repository contains the official implementation of the paper **"Pseudo-word Enhanced with MLLMs Reasoning for ZS-CIR"**.
 
@@ -8,7 +8,7 @@ This repository contains the official implementation of the paper **"Pseudo-word
 
 Composed Image Retrieval (CIR) lets users search for target images via a multimodal query including a reference image and a modification text. **Zero-Shot CIR (ZS-CIR)** aims to address the costly dependency on annotated triplets. Current ZS-CIR methods generally fall into two categories: textual inversion (often retains excessive visual noise) and training-free methods (often lose fine-grained visual details).
 
-To overcome these issues, we propose **PER-CIR** (Pseudo-word Enhanced with MLLMs Reasoning). Our method leverages textual inversion to supplement visual details and enhances reasoning using MLLM-generated descriptions. To align the inference and training pipelines, we leverage MLLMs to process image-text pairs, automatically generating modification texts and corresponding target descriptions that serve as supervision signals.
+To overcome these issues, we propose **SPIR** (Selective Pseudo Word Inversion with MLLM Reasoning for Zero-Shot Composed Image). Our method leverages textual inversion to supplement visual details and enhances reasoning using MLLM-generated descriptions. To align the inference and training pipelines, we leverage MLLMs to process image-text pairs, automatically generating modification texts and corresponding target descriptions that serve as supervision signals.
 
 ## 🚦 Project Status
 
@@ -24,7 +24,7 @@ To overcome these issues, we propose **PER-CIR** (Pseudo-word Enhanced with MLLM
 The code is organized as follows:
 
 ```
-PER-CIR/
+SPIR/
 ├── data/                  # Data directories
 │   ├── Self-Supervised_Triplets/ # Generated training data
 │   ├── CIRCO/             # CIRCO benchmark
